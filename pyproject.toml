@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mfctnet"
+version = "0.1.0"
+description = "Clustering-based pseudo-labeling and multi-feature fusion CNN-Transformer for financial time-series classification."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Geon-Hui Lee" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+    "Pillow",
+    "tsmoothie",
+    "tslearn",
+    "pyts",
+    "torch",
+    "torchvision",
+    "xgboost",
+    "lightgbm",
+    "catboost",
+    "einops",
+    "imbalanced-learn",
+]
+
+[project.scripts]
+mfctnet-elbow = "scripts.run_elbow_search:main"
+mfctnet-cluster = "scripts.run_clustering:main"
+mfctnet-project = "scripts.run_feature_projection:main"
+mfctnet-serialize = "scripts.run_serialization:main"
+mfctnet-tblm = "scripts.run_tblm:main"
+mfctnet-train = "scripts.train:main"
+mfctnet-train-lstm = "scripts.train_lstm:main"
+mfctnet-train-boosting = "scripts.train_boosting:main"
+mfctnet-evaluate = "scripts.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
